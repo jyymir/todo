@@ -1,0 +1,39 @@
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+lib/
+coverage/
+
+# --- Environment Variables ---
+.env
+.env.local
+.env.*.local
+
+# --- Logs ---
+logs/
+*.log
+*.log.*
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Cache ---
+.cache/
+.parcel-cache/
+.next/
+out/
+
+# --- Misc ---
+*.swp
+*.swo
+*.bak
+*.tmp
+*.temp
