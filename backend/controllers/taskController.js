@@ -1,9 +1,8 @@
-import taskModel from "../models/taskModel.js";
+import Task from "../models/taskModel.js";
 
 const createTask = async (req, res) => {
   const newTask = new Task({
     title: req.body.title,
-    description: req.body.description,
     completed: req.body.completed
   });
   try {
