@@ -24,7 +24,7 @@ const getTasks = async (req, res) => {
 
 const deleteTask = async (req, res) => {
   try {
-    const deletedTask = await Task.findbyIdAndDelete(req.params.id);
+    const deletedTask = await Task.findByIdAndDelete(req.params.id);
     if (!deletedTask) {
       return res.status(404).json({ message: "Task not found" });
     }
@@ -36,7 +36,7 @@ const deleteTask = async (req, res) => {
 
 const updateTask = async (req, res) => {
   try{
-    const updatedTask = await Task.findbyIdAndUpdate(req.params.id, req.body, { new: true });
+    const updatedTask = await Task.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!updatedTask) {
       return res.status(404).json({ message: "Task not found" });
     }

@@ -9,6 +9,8 @@ function App() {
 
   const [todos, setTodos] = useState([])
   const [todoInput, setTodoInput] = useState('')
+  const [editingId, setEditingId] = useState(null);
+  const [editText, setEditText] = useState(''); 
 
   const handleAddTodo = (e) => {
     e.preventDefault()
@@ -24,6 +26,35 @@ function App() {
        })
     }
   }
+
+  const handleDeleteTodo = (id) => {
+     axios.delete(`/api/tasks/${id}`)
+      .then(() => {
+        setTodos(todos.filter((todo) => todo._id !== id))
+      })
+      .catch(error => {
+        console.error('Error deleting todo:', error)
+      })
+  }
+
+  const handleUpdateTodo = (id) => {
+    const updatedTitle = editText.trim();
+    if (updatedTitle) {
+      axios.put(`/api/tasks/${id}`, { title: updatedTitle })
+        .then((response) => {
+          setTodos(todos.map((todo) => (todo._id === id ? response.data : todo)));
+          setEditingId(null);
+          setEditText('');
+        })
+        .catch((error) => {
+          console.error('Error updating todo:', error);
+        });
+    }}
+
+  const startEditing = (todo) => {
+    setEditingId(todo._id);
+    setEditText(todo.title);
+  };
 
   useEffect(() => {
     const fetchTodos = async () => {
@@ -68,10 +99,37 @@ function App() {
           </form>
           <ul>
             {todos?.map((todo) => (
-              <li key={todo._id} className="mt-4 p-4 bg-gray-100 rounded-md">
-                {todo.title}
+              editingId === todo._id ? (
+                  <li key={todo._id} className="mt-4 p-4 bg-gray-100 rounded-md flex justify-between">
+                    <input
+                      type="text"
+                      value={editText}
+                      onChange={(e) => setEditText(e.target.value)}
+                      className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    />
+                    <div>
+                      <button onClick={() => handleUpdateTodo(todo._id)} className="cursor-pointer hover:text-green-600 mr-2">
+                        SAVE
+                      </button>
+                      <button onClick={() => setEditingId(null)} className="cursor-pointer hover:text-red-600">
+                        CANCEL
+                      </button>
+                    </div>
+                  </li>
+               ) : (
+               
+              <li key={todo._id} className="mt-4 p-4 bg-gray-100 rounded-md flex justify-between">
+                <div>{todo.title}</div>
+                <div>
+                  <button onClick={() => handleDeleteTodo(todo._id)} className="cursor-pointer hover:text-red-600 mr-2">
+                    DEL
+                  </button>
+                  <button className="cursor-pointer hover:text-blue-600" onClick={() => startEditing(todo)}>
+                    EDIT
+                  </button>
+                </div>
               </li>
-            ))}
+            )))}
           </ul>
 
         </div>
